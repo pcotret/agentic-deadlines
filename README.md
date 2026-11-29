@@ -9,6 +9,7 @@ A small static conference-deadline tracker based on [Pascal Cotret's list](https
 - `AGENTS.md`: instructions for an AI agent to research, verify and update records safely.
 - `.github/workflows/pages.yml`: deploys to GitHub Pages on pushes to `master`.
 - `.github/workflows/validate.yml`: validates the dataset on pushes and pull requests.
+- `.github/workflows/research-deadlines.yml`: schedules Copilot deadline research every two weeks.
 - `.github/ISSUE_TEMPLATE/update-deadline.yml`: structured update requests.
 
 The initial data is a snapshot transcribed from the source page on 2026-11-20. It is not independently re-verified against each conference's official site. Some dates are historical because they were present on the source page.
@@ -28,7 +29,13 @@ Open the repository with your preferred coding agent (Copilot coding agent, Clau
 
 > Follow AGENTS.md. Review upcoming conference deadlines against official conference websites, update only facts that can be verified, and open a pull request summarizing sources and changes.
 
-No API key or server is required for the site. Agent research is performed by whichever coding agent you use; GitHub Actions only validates and deploys. This avoids putting an LLM secret in a public repository.
+### Schedule Copilot research
+
+The research workflow creates an issue assigned to Copilot every other Monday at 09:17 UTC, anchored to November 30, 2026. GitHub Actions schedules can be delayed or skipped. You can also run it immediately from the **Actions** tab using **Run workflow**; manual runs do not change the schedule.
+
+To enable assignment, create a repository secret named `COPILOT_AGENT_TOKEN` containing a user token for an account with Copilot coding agent access. A fine-grained personal access token needs metadata read access and actions, contents, issues and pull requests read and write access for this repository. A classic token needs the `repo` scope. The default Actions token and GitHub App installation tokens cannot assign Copilot. See [GitHub's assignment instructions](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-via-the-api#using-the-issues-api). Copilot usage may consume paid requests. Review the resulting pull request; it will not be merged automatically. If assignment fails, the workflow reports the issue URL so it can be assigned manually.
+
+No API key or server is required for the site itself.
 
 ## Data format
 
